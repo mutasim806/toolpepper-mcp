@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.toolpepper/toolpepper-mcp",
+  "title": "ToolPepper video and audio tools",
+  "description": "Edit, split, crop, compress, merge and convert videos and cut audio on your computer. No uploads.",
+  "websiteUrl": "https://toolpepper.com/mcp",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "toolpepper-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

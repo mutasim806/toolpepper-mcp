@@ -1,0 +1,49 @@
+{
+  "name": "toolpepper-mcp",
+  "version": "0.1.1",
+  "description": "ToolPepper's free video and audio tools for AI assistants (MCP): edit, split, trim, crop, resize, compress, add text, music or a logo, convert to MP3 or GIF, merge videos and cut audio, all on your own computer. Nothing is uploaded.",
+  "type": "module",
+  "bin": {
+    "toolpepper-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/index.js --packages=external --banner:js=\"#!/usr/bin/env node\"",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node test/merge.test.mjs && node test/edit.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ffmpeg",
+    "video",
+    "video editor",
+    "split video",
+    "compress video",
+    "merge videos",
+    "audio cutter",
+    "video to gif",
+    "toolpepper"
+  ],
+  "homepage": "https://toolpepper.com/mcp",
+  "license": "MIT",
+  "dependencies": {
+    "@ffmpeg/core": "0.12.6",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.6.0"
+  },
+  "mcpName": "com.toolpepper/toolpepper-mcp"
+}
