@@ -28,9 +28,22 @@ or `… (2).mp4` when that name is taken.
 It builds the same FFmpeg commands as the free tools on [toolpepper.com](https://toolpepper.com/video-tools),
 and draws text, part numbers and logos with the same layout and font (Inter), so results match the website.
 
-## Set up in Claude Desktop
+## Install
 
-Settings → Developer → Edit Config, then add:
+### Claude Desktop: one click, no Node.js needed
+
+[![Download for Claude Desktop](https://img.shields.io/badge/Claude_Desktop-Download_toolpepper--mcp.mcpb-D97757?style=for-the-badge)](https://github.com/mutasim806/toolpepper-mcp/releases/latest/download/toolpepper-mcp.mcpb)
+
+1. Download [`toolpepper-mcp.mcpb`](https://github.com/mutasim806/toolpepper-mcp/releases/latest/download/toolpepper-mcp.mcpb) (65 MB, macOS and Windows).
+2. Double-click it (or drag it onto Claude Desktop, or use Settings → Extensions → Advanced settings → Install Extension…).
+3. Click **Install**, then ask Claude to do something with a video, using its full path.
+
+Claude Desktop runs it with its own Node.js. Release notes: [Releases](https://github.com/mutasim806/toolpepper-mcp/releases).
+
+### Claude Desktop with Node.js, Cursor and others
+
+Needs Node.js 18 or newer. Add this to the app's MCP config (Claude Desktop: Settings → Developer → Edit Config;
+Cursor: `~/.cursor/mcp.json`), then restart the app:
 
 ```json
 {
@@ -43,7 +56,27 @@ Settings → Developer → Edit Config, then add:
 }
 ```
 
-Restart Claude Desktop. Needs Node.js 18 or newer.
+Use one way in Claude Desktop, not both, or the tools show up twice.
+
+### Claude Code
+
+```bash
+claude mcp add toolpepper -- npx -y toolpepper-mcp
+```
+
+### VS Code
+
+Add to `.vscode/mcp.json`, then use the tools from Copilot Chat in agent mode:
+
+```json
+{
+  "servers": {
+    "toolpepper": { "type": "stdio", "command": "npx", "args": ["-y", "toolpepper-mcp"] }
+  }
+}
+```
+
+More help: [toolpepper.com/mcp](https://toolpepper.com/mcp).
 
 ## Speed: install FFmpeg if you can
 
@@ -59,8 +92,12 @@ Measured with FFmpeg.wasm on a MacBook Pro (M1 Pro): two 10-second 1080p clips m
 
 ```bash
 npm install
-npm test   # builds, then starts the server over stdio and runs every tool on short test clips
+npm test       # builds, then starts the server over stdio and runs every tool on short test clips
+npm run mcpb   # builds the Claude Desktop bundle: dist-mcpb/toolpepper-mcp.mcpb
 ```
+
+To test the bundle's own server, unpack it (`npx mcpb unpack dist-mcpb/toolpepper-mcp.mcpb /tmp/tp`) and run the tests
+with `SERVER=/tmp/tp/server/index.js node test/edit.test.mjs`.
 
 The tests read short clips from `TEST_MEDIA` (default `~/.toolpepper/media`): `tos-10s.mov`, `tos-10s-sideways.mp4`,
 `tos-6s.webm` and `song.mp3`, cut from the open movie *Tears of Steel* (© Blender Foundation, CC BY 3.0).
