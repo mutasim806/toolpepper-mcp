@@ -1,5 +1,7 @@
 # toolpepper-mcp
 
+[![toolpepper-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp)
+
 Free video and audio tools from [ToolPepper](https://toolpepper.com) for AI assistants, over the
 [Model Context Protocol](https://modelcontextprotocol.io). Ask Claude (or any MCP app) things like:
 
@@ -77,6 +79,15 @@ Add to `.vscode/mcp.json`, then use the tools from Copilot Chat in agent mode:
 ```
 
 More help: [toolpepper.com/mcp](https://toolpepper.com/mcp).
+
+## On Glama
+
+[![toolpepper-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp/badges/card.svg)](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp)
+
+toolpepper-mcp is listed on [Glama](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp). There you can:
+
+- browse its tools and their parameters, and check its quality and maintenance score
+- try it online in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it
 
 ## Speed: install FFmpeg if you can
 
