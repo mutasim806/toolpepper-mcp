@@ -68,6 +68,21 @@ export interface Engine {
   run(job: Job, onProgress?: Progress): Promise<void>;
 }
 
+/** The error for an output FFmpeg left empty (it once happened under emulation and was reported as saved). */
+function emptyOutput(file: string) {
+  return new Error(`FFmpeg made an empty file for ${path.basename(file)}, so nothing was saved. Try again; if it keeps happening, install FFmpeg (e.g. "brew install ffmpeg").`);
+}
+
+/** After a native run: every output must exist and have content. An empty one is removed. */
+async function checkOutputs(job: Job) {
+  for (const file of Object.values(job.outputs)) {
+    const size = await fs.stat(file).then((s) => s.size, () => -1);
+    if (size > 0) continue;
+    if (size === 0) await fs.rm(file, { force: true });
+    throw size === 0 ? emptyOutput(file) : new Error(`FFmpeg finished but didn't make ${path.basename(file)}.`);
+  }
+}
+
 class NativeEngine implements Engine {
   name: string;
   constructor(private bin: string) {
@@ -102,7 +117,11 @@ class NativeEngine implements Engine {
         if (t !== null) onProgress?.(t);
       });
       p.on("error", reject);
-      p.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`FFmpeg failed (${code}): ${tail.split("\n").slice(-6).join(" ")}`))));
+      p.on("close", (code) =>
+        code === 0
+          ? checkOutputs(job).then(resolve, reject)
+          : reject(new Error(`FFmpeg failed (${code}): ${tail.split("\n").slice(-6).join(" ")}`)),
+      );
     });
   }
 }
@@ -144,6 +163,7 @@ class WasmEngine implements Engine {
     });
     for (const [name, file] of Object.entries(job.inputs)) core.FS.writeFile(name, await fs.readFile(file));
     const rc = core.exec(...job.args);
+    if (rc !== 0) throw new Error(`FFmpeg failed (${rc}): ${lines.slice(-6).join(" ")}`);
     const results: [string, Uint8Array][] = [];
     for (const [name, file] of Object.entries(job.outputs)) {
       try {
@@ -152,6 +172,7 @@ class WasmEngine implements Engine {
         throw new Error(`FFmpeg failed (${rc}): ${lines.slice(-6).join(" ")}`);
       }
     }
+    for (const [file, data] of results) if (data.length === 0) throw emptyOutput(file);
     for (const [file, data] of results) await fs.writeFile(file, data, { flag: "wx" });
   }
 }
