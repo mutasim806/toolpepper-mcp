@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "toolpepper-mcp",
+  "display_name": "ToolPepper video and audio tools",
+  "version": "0.0.0",
+  "description": "Edit, split, crop, compress, merge and convert videos and cut audio on your computer. Nothing is uploaded.",
+  "long_description": "ToolPepper's free video and audio tools for Claude. Ask in plain words and the edit runs on your own computer with FFmpeg; your files are never uploaded.\n\n- **Edit videos:** trim, split into parts (with overlap and part numbers), crop, rotate, flip, change speed, mute or change the volume.\n- **Resize for social media:** Reels/TikTok/Shorts (9:16), 4:5, 1:1 or 16:9, with bars, a blurred background or a fill crop.\n- **Add** a text caption, music (looped, faded) or a logo.\n- **Compress** to a quality, a resolution or a maximum size in MB (for Discord, email or WhatsApp).\n- **Convert** to MP4, MP3 or GIF.\n- **Merge** several videos into one MP4.\n- **Cut audio:** keep or remove a part, fade in/out, save as MP3, M4A or WAV.\n\nResults are saved next to the original file and never overwrite anything. Uses your installed FFmpeg if it finds one, otherwise a built-in FFmpeg (slower). Paths must be absolute, for example /Users/you/Movies/clip.mp4 or C:\\Users\\you\\Videos\\clip.mp4.",
+  "author": {
+    "name": "ToolPepper",
+    "email": "hello@toolpepper.com",
+    "url": "https://toolpepper.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mutasim806/toolpepper-mcp"
+  },
+  "homepage": "https://toolpepper.com/mcp",
+  "documentation": "https://github.com/mutasim806/toolpepper-mcp#readme",
+  "support": "https://github.com/mutasim806/toolpepper-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "edit_video", "description": "Trim, split, crop, rotate, resize for Reels/TikTok, change speed or volume, add text, music or a logo, compress, and save as MP4, MP3 or GIF." },
+    { "name": "merge_videos", "description": "Join several videos (or a whole folder) into one MP4, in a shared frame with bars or a blurred background." },
+    { "name": "cut_audio", "description": "Keep or remove part of an audio file (or a video's sound), with fades, saved as MP3, M4A or WAV." },
+    { "name": "list_videos", "description": "List the videos in a folder with their length and size." },
+    { "name": "get_media_info", "description": "Length, picture size and whether a video or audio file has sound." }
+  ],
+  "tools_generated": false,
+  "keywords": ["video", "audio", "ffmpeg", "video editor", "compress video", "merge videos", "split video", "gif", "mp3", "audio cutter"],
+  "license": "MIT",
+  "privacy_policies": ["https://toolpepper.com/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

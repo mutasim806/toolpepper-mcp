@@ -14,7 +14,7 @@ await fs.copyFile(path.join(media, "tos-10s-sideways.mp4"), path.join(dir, "clip
 await fs.writeFile(path.join(dir, "notes.txt"), "not a video");
 
 const client = new Client({ name: "test", version: "1" });
-await client.connect(new StdioClientTransport({ command: process.execPath, args: [new URL("../dist/index.js", import.meta.url).pathname], env: { ...process.env } }));
+await client.connect(new StdioClientTransport({ command: process.execPath, args: [process.env.SERVER || new URL("../dist/index.js", import.meta.url).pathname], env: { ...process.env } }));
 const tools = await client.listTools();
 console.log("tools:", tools.tools.map((t) => t.name).join(", "));
 

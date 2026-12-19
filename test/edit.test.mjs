@@ -25,7 +25,7 @@ const logo = path.join(dir, "logo.png");
 await fs.writeFile(logo, await logoCanvas.encode("png"));
 
 const client = new Client({ name: "test", version: "1" });
-await client.connect(new StdioClientTransport({ command: process.execPath, args: [new URL("../dist/index.js", import.meta.url).pathname], env: { ...process.env } }));
+await client.connect(new StdioClientTransport({ command: process.execPath, args: [process.env.SERVER || new URL("../dist/index.js", import.meta.url).pathname], env: { ...process.env } }));
 console.log("tools:", (await client.listTools()).tools.map((t) => t.name).join(", "));
 
 const show = (r) => r.content.map((c) => c.text).join("\n");
