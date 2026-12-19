@@ -4,12 +4,16 @@
   "title": "ToolPepper video and audio tools",
   "description": "Edit, split, crop, compress, merge and convert videos and cut audio on your computer. No uploads.",
   "websiteUrl": "https://toolpepper.com/mcp",
-  "version": "0.1.1",
+  "repository": {
+    "url": "https://github.com/mutasim806/toolpepper-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "toolpepper-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

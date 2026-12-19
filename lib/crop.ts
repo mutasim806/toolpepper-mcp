@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 // Crop area, as fractions (0–1) of the picture after rotating and mirroring,
 // i.e. the picture the user sees in the preview. null = no crop.
 export interface CropRect {

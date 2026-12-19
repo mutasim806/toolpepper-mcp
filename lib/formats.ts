@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 export type OutputFormatId =
   "original" | "reels" | "instagram-post" | "facebook-post";
 

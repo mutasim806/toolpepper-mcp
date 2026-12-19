@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 // "Fit under" size for MP4 exports: each clip is kept under this many MB by
 // capping the bitrate (the Quality setting still applies below the cap, so
 // simple videos stay smaller). 1 MB = 1,000,000 bytes, the smaller reading, so

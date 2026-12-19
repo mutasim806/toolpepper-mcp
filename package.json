@@ -1,6 +1,6 @@
 {
   "name": "toolpepper-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ToolPepper's free video and audio tools for AI assistants (MCP): edit, split, trim, crop, resize, compress, add text, music or a logo, convert to MP3 or GIF, merge videos and cut audio, all on your own computer. Nothing is uploaded.",
   "type": "module",
   "bin": {
@@ -33,6 +33,13 @@
     "toolpepper"
   ],
   "homepage": "https://toolpepper.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mutasim806/toolpepper-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mutasim806/toolpepper-mcp/issues"
+  },
   "license": "MIT",
   "dependencies": {
     "@ffmpeg/core": "0.12.6",

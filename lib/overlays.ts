@@ -1,5 +1,5 @@
 "use client";
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 
 /**
  * Everything drawn on top of the video: the "Part 2/5" number, a text caption

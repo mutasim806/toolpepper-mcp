@@ -65,8 +65,8 @@ npm test   # builds, then starts the server over stdio and runs every tool on sh
 The tests read short clips from `TEST_MEDIA` (default `~/.toolpepper/media`): `tos-10s.mov`, `tos-10s-sideways.mp4`,
 `tos-6s.webm` and `song.mp3`, cut from the open movie *Tears of Steel* (© Blender Foundation, CC BY 3.0).
 
-`src/` imports the website's pure builders (`lib/render.ts`, `lib/clips.ts`, `lib/crop.ts`, `lib/overlays.ts`,
-`lib/target-size.ts`, `lib/merge.ts`, `lib/audio-cut.ts`), so the website and the MCP server always build the
+`lib/` holds the same pure builders the toolpepper.com website uses (`lib/render.ts`, `lib/clips.ts`, `lib/crop.ts`, `lib/overlays.ts`,
+`lib/target-size.ts`, `lib/merge.ts`, `lib/audio-cut.ts`), so the website and the MCP server build the
 same FFmpeg command.
 
 MIT licence. The bundled Inter font is under the SIL Open Font License (`fonts/Inter-LICENSE.txt`).

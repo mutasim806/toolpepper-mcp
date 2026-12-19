@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 import { DEFAULT_PAD_COLOR, isHexColor, type FitMode, type OutputFormat, type SaveAs } from "./formats";
 
 export type BackgroundStyle = "color" | "blur";

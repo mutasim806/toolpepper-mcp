@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 /**
  * Audio Cutter: the pure part (no browser APIs), so it can be checked against
  * the real FFmpeg.wasm core in Node. Cuts a part out of an audio file (or the

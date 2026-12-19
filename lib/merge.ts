@@ -1,4 +1,4 @@
-// Shared with the toolpepper.com website, which uses the same code: change it there and sync.
+// Same code as the toolpepper.com website uses: when you change it, keep both copies in step.
 // Joining several videos into one MP4. Pure FFmpeg argument building (no
 // browser APIs), so it can be tested against the real FFmpeg core in Node;
 // lib/merge-run.ts runs it in the browser.
