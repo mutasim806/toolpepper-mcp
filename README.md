@@ -1,6 +1,7 @@
 # toolpepper-mcp
 
 [![toolpepper-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mutasim806/toolpepper-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/mutasim806/toolpepper-mcp)
 
 Free video and audio tools from [ToolPepper](https://toolpepper.com) for AI assistants, over the
 [Model Context Protocol](https://modelcontextprotocol.io). Ask Claude (or any MCP app) things like:
