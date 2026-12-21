@@ -11,7 +11,7 @@ import { editVideo } from "./edit";
 import { cutAudio } from "./audio";
 import { parseTime } from "../lib/audio-cut";
 
-const VERSION = "0.1.3";
+const VERSION = "0.1.4";
 const server = new McpServer({ name: "toolpepper", version: VERSION });
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });

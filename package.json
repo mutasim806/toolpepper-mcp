@@ -1,6 +1,6 @@
 {
   "name": "toolpepper-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "ToolPepper's free video and audio tools for AI assistants (MCP): edit, split, trim, crop, resize, compress, add text, music or a logo, convert to MP3 or GIF, merge videos and cut audio, all on your own computer. Nothing is uploaded.",
   "type": "module",
   "bin": {
