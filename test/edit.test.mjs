@@ -62,6 +62,19 @@ for (const [i, f] of out.entries()) {
   check(m.width === 1080 && m.height === 1920 && m.sound && near(m.seconds, [3, 3.5, 2.5][i]), `part ${i + 1}: 1080×1920, ${m.seconds} s, sound`);
 }
 
+// 1b. Only the sound removed from the whole video: the picture is copied (same size, no re-encode).
+{
+  const t0 = Date.now();
+  const r1 = await call("edit_video", { file: video, mute: true });
+  const secs = (Date.now() - t0) / 1000;
+  const f = files(r1)[0];
+  const m1 = f ? await info(f) : {};
+  const mb = f ? (await fs.stat(f)).size / 1e6 : 0;
+  const srcMB = (await fs.stat(video)).size / 1e6;
+  check(!r1.isError && m1.width === 1920 && m1.height === 800 && !m1.sound && near(m1.seconds, 10, 0.1) && secs < 3 && mb > srcMB * 0.8 && mb <= srcMB,
+    `mute only = picture copied: ${m1.width}×${m1.height}, ${m1.seconds} s, sound ${m1.sound}, ${mb.toFixed(2)} of ${srcMB.toFixed(2)} MB, ${secs.toFixed(1)} s`);
+}
+
 // 2. Crop square, rotate, mirror, 2× speed, muted, 720p.
 r = await call("edit_video", { file: video, crop: { aspect: "1:1" }, rotate: 90, flip: true, speed: 2, mute: true, resolution: "720p" });
 out = files(r);

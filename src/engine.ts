@@ -6,6 +6,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { readStreamInfo } from "../lib/render";
 
 export interface MediaInfo {
   duration: number;
@@ -14,6 +15,8 @@ export interface MediaInfo {
   width: number;
   height: number;
   hasAudio: boolean;
+  /** H.264 4:2:0 picture without rotation: removing only the sound can copy it (lib/render.ts canCopyPicture). */
+  copyablePicture: boolean;
 }
 export type VideoInfo = MediaInfo;
 
@@ -32,7 +35,7 @@ export function parseInfo(log: string): MediaInfo {
   const rot = log.match(/rotation of (-?\d+(?:\.\d+)?) degrees|rotate\s*:\s*(-?\d+)/);
   const deg = rot ? Math.abs(Math.round(Number(rot[1] ?? rot[2]))) % 180 : 0;
   if (deg === 90) [width, height] = [height, width];
-  return { duration, hasVideo: Boolean(v), width, height, hasAudio };
+  return { duration, hasVideo: Boolean(v), width, height, hasAudio, copyablePicture: readStreamInfo(log).copyablePicture };
 }
 
 const timeIn = (line: string) => {

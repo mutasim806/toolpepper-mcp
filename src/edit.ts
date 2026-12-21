@@ -13,6 +13,7 @@ import {
   GIF_SETTINGS,
   NoAudioError,
   buildClipArgs,
+  canCopyPicture,
   buildGifPaletteArgs,
   buildLoopExtractArgs,
   musicForClip,
@@ -212,6 +213,8 @@ export async function editVideo(req: EditRequest, onProgress?: (done: number, to
         music,
         overlays,
       };
+      // Only the sound removed from the whole video: copy the picture instead of re-encoding it.
+      settings.copyPicture = source.copyablePicture && canCopyPicture(settings, clip, source.duration);
 
       const outName = clips.length === 1
         ? req.saveAs === "mp4" ? `${base}_${tag ?? "edited"}.mp4` : `${base}.${req.saveAs}`

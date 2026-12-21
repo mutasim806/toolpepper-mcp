@@ -46,6 +46,9 @@ export interface RenderSettings {
   // Where each overlay PNG (part number, text, logo) goes, in output pixels,
   // in the same order as RenderFiles.overlays.
   overlays: { x: number; y: number }[];
+  // Copy the picture as it is instead of re-encoding it; set only when
+  // canCopyPicture() says so and the source suits it (see its note).
+  copyPicture?: boolean;
 }
 
 export interface RenderFiles {
@@ -192,6 +195,48 @@ function audioChain(s: RenderSettings, outDuration: number): string | null {
   return parts.join(";");
 }
 
+// How close (seconds) a clip's ends must be to the video's to count as "the whole video".
+const WHOLE_VIDEO_SLACK = 0.05;
+
+/**
+ * True when an export only removes the sound: an MP4 of the whole video with no
+ * picture change, no "Smaller file" or size limit, and no sound left. Then the
+ * picture can be copied as it is (seconds instead of a full re-encode, and the
+ * exact same quality). The caller must also check the source picture is H.264
+ * 4:2:0 without rotation metadata, so the copy plays everywhere a re-encode would.
+ */
+export function canCopyPicture(
+  s: RenderSettings,
+  clip: { start: number; duration: number },
+  sourceDuration: number,
+): boolean {
+  return (
+    s.saveAs === "mp4" &&
+    !s.size &&
+    !s.format.width &&
+    s.rotation === 0 &&
+    !s.flip &&
+    !s.crop &&
+    s.speed === 1 &&
+    s.overlays.length === 0 &&
+    !s.bitrateCap &&
+    s.quality !== "small" &&
+    audioChain(s, clip.duration) === null &&
+    clip.start <= WHOLE_VIDEO_SLACK &&
+    clip.start + clip.duration >= sourceDuration - WHOLE_VIDEO_SLACK
+  );
+}
+
+/** What FFmpeg's stream listing (`ffmpeg -i file`) says about a source: sound, and a picture canCopyPicture can copy. */
+export function readStreamInfo(log: string): { hasAudio: boolean; copyablePicture: boolean } {
+  const hasAudio = /Stream #\d+:\d+.*: Audio:/.test(log);
+  const video = log.match(/Stream #\d+:\d+.*: Video: (.*)/)?.[1] ?? "";
+  const rotation = log.match(/displaymatrix: rotation of (-?[\d.]+)/)?.[1] ?? log.match(/\brotate\s*:\s*(-?\d+)/)?.[1];
+  const copyablePicture =
+    /^h264\b/.test(video) && /\byuv420p[(,\s]/.test(video) && (!rotation || Number(rotation) % 360 === 0);
+  return { hasAudio, copyablePicture };
+}
+
 /**
  * Full FFmpeg argument list for one clip: the source seeked to the clip, the
  * optional music and overlay inputs, one filter graph for picture and sound,
@@ -206,6 +251,10 @@ export function buildClipArgs(
   const music = s.music && s.music.remaining > 0 ? s.music : null;
 
   if (s.saveAs === "gif") return buildGifArgs(s, clip, files, "frames");
+  if (s.copyPicture && s.saveAs === "mp4" && !audioChain(s, outDuration)) {
+    // Whole video, picture untouched, sound removed: copy the picture stream.
+    return ["-i", files.input, "-map", "0:v:0", "-c:v", "copy", "-an", "-movflags", "+faststart", files.output];
+  }
 
   const inputs = ["-ss", num(clip.start), "-t", num(clip.duration), "-i", files.input];
   const audioOnly = s.saveAs === "mp3";
